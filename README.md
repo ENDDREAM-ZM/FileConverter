@@ -19,7 +19,7 @@
   <tr>
     <td width="33%" valign="top">
       <b>Everything on your device</b><br>
-      Nothing is uploaded. Filee works offline and saves the result in <code>Downloads/Filee</code>.
+      Nothing is uploaded. Filee works offline and saves the result in <code>Downloads/File Converter</code>.
     </td>
     <td width="33%" valign="top">
       <b>Engines included</b><br>
@@ -36,7 +36,7 @@
 
 - Pick files with the system file picker, or share files to File Converter from a file manager.
 - Target formats are filtered by the source type, matching Filee's supported-formats table (images offer image formats + PDF, PDF offers documents/images/text/e-books/slides, and so on).
-- Offline conversion on the phone; results are saved to **Downloads/Filee**, ready to open or share.
+- Offline conversion on the phone; results are saved to **Downloads/File Converter**, ready to open or share.
 - Image quality, resize, grayscale, rotate and flip.
 - **MD3** and **Liquid Glass** UI themes.
 
