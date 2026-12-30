@@ -62,7 +62,7 @@ Android 版暂不支持：视频/音频（FFmpeg）、压缩包（7-Zip）、HWP
 
 ## 安装
 
-Android 版以 APK 形式单独分发（arm64，Android 10 及以上）。本仓库只放文档——源代码与 APK 不在此发布。
+在 [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) 页面下载 APK（arm64，Android 10 及以上）。本仓库不发布源代码。
 
 ## 致谢
 
