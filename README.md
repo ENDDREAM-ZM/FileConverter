@@ -62,7 +62,7 @@ Not available in the Android build: video and audio (FFmpeg), archives (7-Zip), 
 
 ## Install
 
-The Android build is distributed separately as an APK (arm64, Android 10+). This repository holds documentation only — source code and APK are not published here.
+Download the APK from the [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) page (arm64, Android 10+). Source code is not published in this repository.
 
 ## Credits
 
