@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0-android</TargetFramework>
+    <SupportedOSPlatformVersion>29</SupportedOSPlatformVersion>
+    <OutputType>Exe</OutputType>
+    <ApplicationId>com.enddream.fileconverter</ApplicationId>
+    <ApplicationTitle>File Converter</ApplicationTitle>
+    <ApplicationVersion>280</ApplicationVersion>
+    <ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+    <AndroidPackageFormat>apk</AndroidPackageFormat>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <AvaloniaUseCompiledBindingsByDefault>false</AvaloniaUseCompiledBindingsByDefault>
+    <AndroidEnableProfiledAot>false</AndroidEnableProfiledAot>
+    <UseDefaultPublishRuntimeIdentifier>false</UseDefaultPublishRuntimeIdentifier>
+    <RuntimeIdentifiers>android-arm64</RuntimeIdentifiers>
+    <PublishRuntimeIdentifier></PublishRuntimeIdentifier>
+    <RunAOTCompilation>false</RunAOTCompilation>
+    <NoWarn>$(NoWarn);CS1591;CS1573;CS0618;XA0000;XA4301</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <TrimmerRootAssembly Include="Filee.Android" RootMode="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Android" />
+    <PackageReference Include="Avalonia.Themes.Fluent" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Android" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Filee.Core\Filee.Core.csproj" GlobalPropertiesToRemove="UseMonoRuntime;SelfContained;RuntimeIdentifier;RuntimeIdentifiers" />
+    <ProjectReference Include="..\Filee.Engines\Filee.Engines.csproj" GlobalPropertiesToRemove="UseMonoRuntime;SelfContained;RuntimeIdentifier;RuntimeIdentifiers" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AvaloniaResource Include="Assets\**" />
+    <AndroidResource Include="Resources\**\*" />
+    <!-- Termux's arm64 (bionic) GraphicsMagick: the image engine ported to Android. Packaged as native libs so
+         Android extracts them executable; libgm.so is the `gm` executable. -->
+    <AndroidNativeLibrary Include="native\arm64-v8a\*" Abi="arm64-v8a" />
+  </ItemGroup>
+
+  <!-- Desktop-only native libraries that NuGet brings along (glibc builds for Linux) cannot run on Android.
+       ImageMagick is replaced by SkiaImageConverter; Unhwp has no Android build. -->
+  <Target Name="FileeAndroidDropDesktopNativeLibraries" BeforeTargets="_BuildApkEmbed">
+    <ItemGroup>
+      <AndroidNativeLibrary Remove="@(AndroidNativeLibrary)"
+        Condition="$([System.String]::Copy('%(AndroidNativeLibrary.Identity)').Contains('Magick.Native')) Or $([System.String]::Copy('%(AndroidNativeLibrary.Identity)').Contains('libunhwp'))" />
+      <FrameworkNativeLibrary Remove="@(FrameworkNativeLibrary)"
+        Condition="$([System.String]::Copy('%(FrameworkNativeLibrary.Identity)').Contains('Magick.Native')) Or $([System.String]::Copy('%(FrameworkNativeLibrary.Identity)').Contains('libunhwp'))" />
+    </ItemGroup>
+  </Target>
+</Project>

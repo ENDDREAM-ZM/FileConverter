@@ -1,0 +1,135 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Filee.Android.MainView">
+  <Grid x:Name="Root" Classes="md3" RowDefinitions="Auto,*">
+    <!-- Theme background -->
+    <Grid Grid.RowSpan="2" IsHitTestVisible="False">
+      <Border Background="{DynamicResource PageBackground}" />
+      <Ellipse Classes="blob" Width="300" Height="300" Fill="{DynamicResource Blob1Brush}"
+               HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-140,300,0,0">
+        <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Classes="blob" Width="260" Height="260" Fill="{DynamicResource Blob2Brush}"
+               HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,-120,0">
+        <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
+      </Ellipse>
+      <Ellipse Classes="blob" Width="280" Height="280" Fill="{DynamicResource Blob3Brush}"
+               HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-100,0,0,-130">
+        <Ellipse.Effect><BlurEffect Radius="70" /></Ellipse.Effect>
+      </Ellipse>
+    </Grid>
+
+    <!-- Top bar: the page title fills the bar -->
+    <Border Grid.Row="0" Classes="header" Padding="20,16,20,10">
+      <TextBlock x:Name="PageTitle" Classes="pageTitle" Text="转换" VerticalAlignment="Center" />
+    </Border>
+
+    <!-- Content + floating navigation -->
+    <Grid Grid.Row="1">
+      <ScrollViewer x:Name="ContentScroll" Padding="20,6,20,150" VerticalScrollBarVisibility="Auto">
+        <Grid>
+          <!-- Convert page -->
+          <StackPanel x:Name="ConvertPage" Spacing="14">
+            <Border Classes="card hero">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="heroTitle" Text="拖进来，转出去。" />
+                <TextBlock Classes="muted" Text="格式转换全程离线，所有操作都在本机处理" TextWrapping="Wrap" />
+                <Button x:Name="PickButton" Classes="primary" Content="选择文件" HorizontalAlignment="Stretch" Margin="0,6,0,0" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="section" Text="已选择" VerticalAlignment="Center" />
+                  <Button Grid.Column="1" x:Name="ClearButton" Classes="text" Content="清空" />
+                </Grid>
+                <StackPanel x:Name="FileListPanel" Spacing="8" />
+                <TextBlock x:Name="EmptyHint" Classes="muted" Text="还没有文件。" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="section" Text="转换为" />
+                <TextBlock x:Name="FormatHint" Classes="muted" Text="先选择文件。" TextWrapping="Wrap" />
+                <WrapPanel x:Name="FormatWrap" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <Grid ColumnDefinitions="*,Auto">
+                  <TextBlock Classes="section" Text="图片质量" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" x:Name="QualityValue" Classes="muted" Text="90" VerticalAlignment="Center" />
+                </Grid>
+                <Slider x:Name="QualitySlider" Minimum="40" Maximum="100" Value="90" />
+                <TextBlock Classes="caption" Text="JPG / WEBP 输出使用；保存到 下载/File Converter" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="StatusText" Classes="muted" Text="准备就绪" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+                <Button Grid.Column="1" x:Name="ConvertButton" Classes="primary" Content="开始转换" IsEnabled="False" />
+              </Grid>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="section" Text="转换进度" />
+                <ProgressBar x:Name="Progress" Minimum="0" Maximum="1" Value="0" />
+                <StackPanel x:Name="ResultsPanel" Spacing="8" />
+                <TextBlock x:Name="ResultsHint" Classes="muted" Text="还没有转换结果。" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+
+          <!-- Settings page -->
+          <StackPanel x:Name="SettingsPage" Spacing="14" IsVisible="False">
+            <Border Classes="card">
+              <StackPanel Spacing="10">
+                <TextBlock Classes="section" Text="外观" />
+                <TextBlock Classes="muted" Text="主题" />
+                <Border Classes="segmented" HorizontalAlignment="Left">
+                  <StackPanel Orientation="Horizontal" Spacing="2">
+                    <Button x:Name="Md3Button" Classes="segment selected" Content="MD3" />
+                    <Button x:Name="GlassButton" Classes="segment" Content="Liquid Glass" />
+                  </StackPanel>
+                </Border>
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="4">
+                <TextBlock Classes="section" Text="关于" />
+                <TextBlock Classes="muted" Text="File Converter 1.0.0 (280)" />
+                <TextBlock Classes="caption" Text="基于开源项目 Filee 2.8.0 的 Android 移植版" TextWrapping="Wrap" />
+              </StackPanel>
+            </Border>
+
+            <Border Classes="card">
+              <StackPanel Spacing="8">
+                <TextBlock Classes="section" Text="开源许可" />
+                <TextBlock Classes="caption" Text="本应用使用以下开源组件，版权归各自作者所有。" TextWrapping="Wrap" />
+                <StackPanel x:Name="LicenseList" Spacing="6" />
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Grid>
+      </ScrollViewer>
+
+      <!-- Top / bottom blur-like fades (glass theme) -->
+      <Border Classes="scrim" Height="48" VerticalAlignment="Top" Background="{DynamicResource TopScrimBrush}" />
+      <Border Classes="scrim" Height="44" VerticalAlignment="Bottom" Background="{DynamicResource BottomScrimBrush}" />
+
+      <!-- Floating bottom navigation -->
+      <Border Classes="floatingNav" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,18" Background="{DynamicResource NavBarBrush}" BorderBrush="{DynamicResource NavBarBorderBrush}">
+        <StackPanel Orientation="Horizontal" Spacing="4">
+          <Button x:Name="ConvertTab" Classes="navTab selected" Content="转换" />
+          <Button x:Name="SettingsTab" Classes="navTab" Content="设置" />
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

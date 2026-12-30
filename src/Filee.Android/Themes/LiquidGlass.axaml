@@ -1,0 +1,61 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PageBackground" Color="#283D75" />
+  <SolidColorBrush x:Key="CardBrush" Color="#1FFFFFFF" />
+  <LinearGradientBrush x:Key="CardBorderBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#8CFFFFFF" />
+    <GradientStop Offset="0.5" Color="#26FFFFFF" />
+    <GradientStop Offset="1" Color="#1AFFFFFF" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="HeroBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#4D7CFF" />
+    <GradientStop Offset="1" Color="#7A3CFF" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#5A9BFF" />
+  <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="PrimaryContainerBrush" Color="#2A3C6E" />
+  <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="#DCE7FF" />
+  <SolidColorBrush x:Key="TextBrush" Color="#F8FAFC" />
+  <SolidColorBrush x:Key="MutedBrush" Color="#B6C2DA" />
+  <SolidColorBrush x:Key="ChipBrush" Color="#24FFFFFF" />
+  <SolidColorBrush x:Key="ChipBorderBrush" Color="#3DFFFFFF" />
+  <SolidColorBrush x:Key="ChipSelectedBrush" Color="#5A9BFF" />
+  <SolidColorBrush x:Key="ChipSelectedTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="InputBrush" Color="#1AFFFFFF" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#6EE7B7" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#FF9AA2" />
+  <SolidColorBrush x:Key="SegmentBrush" Color="#1FFFFFFF" />
+  <SolidColorBrush x:Key="SegmentSelectedBrush" Color="#5A9BFF" />
+  <SolidColorBrush x:Key="SegmentTextBrush" Color="#E2E8F0" />
+  <SolidColorBrush x:Key="SegmentSelectedTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="LogoBrush" Color="#7CB0FF" />
+  <SolidColorBrush x:Key="OnLogoBrush" Color="#06163A" />
+  <SolidColorBrush x:Key="Blob1Brush" Color="#335B8CFF" />
+  <SolidColorBrush x:Key="Blob2Brush" Color="#26A855F7" />
+  <SolidColorBrush x:Key="Blob3Brush" Color="#1F22D3EE" />
+  <SolidColorBrush x:Key="DividerBrush" Color="#33FFFFFF" />
+  <SolidColorBrush x:Key="FileRowBrush" Color="#14FFFFFF" />
+  <LinearGradientBrush x:Key="NavBarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#F23A528B" />
+    <GradientStop Offset="1" Color="#F0283D75" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="NavBarBorderBrush" Color="#59FFFFFF" />
+  <LinearGradientBrush x:Key="HeaderBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FF283D75" />
+    <GradientStop Offset="1" Color="#00283D75" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="BottomBarBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#00283D75" />
+    <GradientStop Offset="0.55" Color="#B3283D75" />
+    <GradientStop Offset="1" Color="#FF283D75" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="TopScrimBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#FF283D75" />
+    <GradientStop Offset="0.45" Color="#99283D75" />
+    <GradientStop Offset="1" Color="#00283D75" />
+  </LinearGradientBrush>
+  <LinearGradientBrush x:Key="BottomScrimBrush" StartPoint="0%,0%" EndPoint="0%,100%">
+    <GradientStop Offset="0" Color="#00283D75" />
+    <GradientStop Offset="1" Color="#FF283D75" />
+  </LinearGradientBrush>
+</ResourceDictionary>

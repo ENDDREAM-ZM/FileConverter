@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="../media/app-icon.png" width="96" alt="File Converter 图标">
+</p>
+
+<p align="center">
   <b>File Converter</b><br>
   <b>免费开源的 Android 文件转换器。</b><br>
   270+ 格式离线转换——图片、PDF、Word、Excel、PowerPoint、HWP、电子书等。全部在本机处理，不上传。
@@ -62,7 +66,35 @@ Android 版暂不支持：视频/音频（FFmpeg）、压缩包（7-Zip）、HWP
 
 ## 安装
 
-在 [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) 页面下载 APK（arm64，Android 10 及以上）。本仓库不发布源代码。
+在 [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) 页面下载 APK（arm64，Android 10 及以上）。
+
+## 截图
+
+<p align="center">
+  <img src="../media/screen-convert.png" width="280" alt="转换">
+  <img src="../media/screen-settings.png" width="280" alt="设置">
+</p>
+
+## 源码与构建
+
+完整源码就在本仓库：
+
+- `src/Filee.Android` — Android 应用（Avalonia.Android）：界面、SAF 选择/分享、存储、Skia 图片/PDF/SVG 转换器和 GraphicsMagick 命令行引擎
+- `src/Filee.Core`、`src/Filee.Engines` — 与 Filee 2.8.0 共用的转换核心与引擎（MIT）
+- `src/Filee.App`、`src/Filee.Cli`、`src/Filee.Platform.*`、`src/Filee.Setup`、`tests` — Filee 的桌面项目与测试，保留作参考
+- `src/Filee.Android/native/arm64-v8a` — GraphicsMagick 1.3.50 及其依赖（Termux arm64 构建），已改名为 `lib*.so` 并设置 `$ORIGIN` rpath；已移除 `libx265`（不用 HEIC 编码）
+
+构建：
+
+```bash
+dotnet workload install android
+export ANDROID_HOME=/path/to/android-sdk
+./build-android.sh
+```
+
+需要 .NET 10 SDK、Android SDK platform 36（build-tools 37.0.0）和 JDK 21。正式签名设置 `FC_KEYSTORE`、`FC_ALIAS`、`FC_PASSWORD`（见脚本）。
+
+说明：ImageMagick 没有 Android 版，Android 端改用内置 GraphicsMagick + SkiaSharp、PDFium、Svg.Skia，不使用 Magick.NET。桌面可选引擎（FFmpeg、LibreOffice、Pandoc、Ghostscript、calibre、7-Zip）在 Android 上不可用。
 
 ## 致谢
 

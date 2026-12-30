@@ -1,4 +1,8 @@
 <p align="center">
+  <img src="docs/media/app-icon.png" width="96" alt="File Converter icon">
+</p>
+
+<p align="center">
   <b>File Converter</b><br>
   <b>A free, open-source file converter for Android.</b><br>
   Convert 270+ formats offline — images, PDF, Word, Excel, PowerPoint, HWP, e-books and more. Nothing is uploaded.
@@ -62,7 +66,35 @@ Not available in the Android build: video and audio (FFmpeg), archives (7-Zip), 
 
 ## Install
 
-Download the APK from the [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) page (arm64, Android 10+). Source code is not published in this repository.
+Download the APK from the [Releases](https://github.com/ENDDREAM-ZM/FileConverter/releases/latest) page (arm64, Android 10+).
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/media/screen-convert.png" width="280" alt="Convert">
+  <img src="docs/media/screen-settings.png" width="280" alt="Settings">
+</p>
+
+## Source and building
+
+The full source is in this repository:
+
+- `src/Filee.Android` — the Android app (Avalonia.Android): UI, SAF file picker and share intents, storage, Skia image/PDF/SVG converters and the GraphicsMagick CLI engine
+- `src/Filee.Core`, `src/Filee.Engines` — conversion core and engines shared with Filee 2.8.0 (MIT)
+- `src/Filee.App`, `src/Filee.Cli`, `src/Filee.Platform.*`, `src/Filee.Setup`, `tests` — the desktop projects and tests from Filee, kept for reference
+- `src/Filee.Android/native/arm64-v8a` — GraphicsMagick 1.3.50 and its dependencies (Termux arm64 builds), renamed to `lib*.so` with an `$ORIGIN` rpath; `libx265` was removed (HEIC encoding is not used)
+
+Build:
+
+```bash
+dotnet workload install android
+export ANDROID_HOME=/path/to/android-sdk
+./build-android.sh
+```
+
+Needs the .NET 10 SDK, Android SDK platform 36 with build-tools 37.0.0 and JDK 21. For a release signature set `FC_KEYSTORE`, `FC_ALIAS` and `FC_PASSWORD` (see the script).
+
+Notes: ImageMagick has no Android build, so the Android app uses the bundled GraphicsMagick plus SkiaSharp, PDFium and Svg.Skia instead of Magick.NET. Optional desktop engines (FFmpeg, LibreOffice, Pandoc, Ghostscript, calibre, 7-Zip) are not available on Android.
 
 ## Credits
 

@@ -1,0 +1,40 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="PageBackground" Color="#FEF7FF" />
+  <SolidColorBrush x:Key="CardBrush" Color="#F3EDF7" />
+  <SolidColorBrush x:Key="CardBorderBrush" Color="#DDD3E8" />
+  <LinearGradientBrush x:Key="HeroBrush" StartPoint="0%,0%" EndPoint="100%,100%">
+    <GradientStop Offset="0" Color="#EADDFF" />
+    <GradientStop Offset="1" Color="#F7F2FA" />
+  </LinearGradientBrush>
+  <SolidColorBrush x:Key="PrimaryBrush" Color="#6750A4" />
+  <SolidColorBrush x:Key="OnPrimaryBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="PrimaryContainerBrush" Color="#EADDFF" />
+  <SolidColorBrush x:Key="OnPrimaryContainerBrush" Color="#21005D" />
+  <SolidColorBrush x:Key="TextBrush" Color="#1D1B20" />
+  <SolidColorBrush x:Key="MutedBrush" Color="#49454F" />
+  <SolidColorBrush x:Key="ChipBrush" Color="#E8DEF8" />
+  <SolidColorBrush x:Key="ChipBorderBrush" Color="#CAC4D0" />
+  <SolidColorBrush x:Key="ChipSelectedBrush" Color="#6750A4" />
+  <SolidColorBrush x:Key="ChipSelectedTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="InputBrush" Color="#ECE6F0" />
+  <SolidColorBrush x:Key="SuccessBrush" Color="#146C2E" />
+  <SolidColorBrush x:Key="DangerBrush" Color="#B3261E" />
+  <SolidColorBrush x:Key="SegmentBrush" Color="#E8DEF8" />
+  <SolidColorBrush x:Key="SegmentSelectedBrush" Color="#6750A4" />
+  <SolidColorBrush x:Key="SegmentTextBrush" Color="#1D192B" />
+  <SolidColorBrush x:Key="SegmentSelectedTextBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="LogoBrush" Color="#6750A4" />
+  <SolidColorBrush x:Key="OnLogoBrush" Color="#FFFFFF" />
+  <SolidColorBrush x:Key="Blob1Brush" Color="#00000000" />
+  <SolidColorBrush x:Key="Blob2Brush" Color="#00000000" />
+  <SolidColorBrush x:Key="Blob3Brush" Color="#00000000" />
+  <SolidColorBrush x:Key="DividerBrush" Color="#CAC4D0" />
+  <SolidColorBrush x:Key="FileRowBrush" Color="#FEF7FF" />
+  <SolidColorBrush x:Key="HeaderBrush" Color="#00FFFFFF" />
+  <SolidColorBrush x:Key="BottomBarBrush" Color="#F3EDF7" />
+  <SolidColorBrush x:Key="TopScrimBrush" Color="#00FFFFFF" />
+  <SolidColorBrush x:Key="NavBarBrush" Color="#F3EDF7" />
+  <SolidColorBrush x:Key="NavBarBorderBrush" Color="#CAC4D0" />
+  <SolidColorBrush x:Key="BottomScrimBrush" Color="#00FFFFFF" />
+</ResourceDictionary>
